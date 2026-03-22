@@ -1,0 +1,59 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+}
+
+model AlertSettings {
+  id              String   @id @default(cuid())
+  shop            String   @unique
+  globalThreshold Int      @default(10)
+  emailEnabled    Boolean  @default(true)
+  alertEmail      String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model ProductOverride {
+  id        String @id @default(cuid())
+  shop      String
+  productId String
+  threshold Int
+
+  @@unique([shop, productId])
+}
+
+model NotificationLog {
+  id           String   @id @default(cuid())
+  shop         String
+  productId    String
+  productTitle String
+  sku          String
+  quantity     Int
+  threshold    Int
+  sentAt       DateTime @default(now())
+}

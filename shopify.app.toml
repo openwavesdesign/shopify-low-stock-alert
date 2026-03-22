@@ -1,0 +1,27 @@
+name = "low-stock-alerts"
+client_id = "{{ SHOPIFY_API_KEY }}"
+application_url = "https://admin.shopify.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = ""
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration
+scopes = "read_products,read_inventory"
+
+[auth]
+redirect_urls = [
+  "https://admin.shopify.com/oauth/redirect_from_cli"
+]
+
+[webhooks]
+api_version = "2024-01"
+
+  [[webhooks.subscriptions]]
+  topics = [ "inventory_levels/update" ]
+  uri = "/webhooks"
+
+[pos]
+embedded = false
